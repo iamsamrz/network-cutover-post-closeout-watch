@@ -39,4 +39,12 @@ Valid decisions write `ticket-update.md` and `verdict.json` to a new directory. 
 
 CI runs unit tests on Python 3.9 and 3.14, rebuilds all four examples from pinned upstream releases, and uploads the Markdown and JSON. Run local unit tests with `python3 -m unittest discover -s tests -v`.
 
+CI requires at least 95% combined line and branch coverage for the watch. To measure coverage locally with Python 3.14:
+
+```bash
+python -m pip install coverage==7.15.4
+python -m coverage run --branch --source=watch -m unittest discover -s tests -v
+python -m coverage report -m --precision=2
+```
+
 [Changelog](CHANGELOG.md)
